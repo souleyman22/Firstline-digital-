@@ -22,12 +22,34 @@
 <p>Pendant sept ans chez ista, Kamila a accompagné les clients par téléphone et par e-mail. Elle a suivi les dossiers, traité les réclamations complexes et coordonné le suivi des interventions techniques.</p>
 <p>Un client hésite sur le délai de pose ? Kamila précise sa demande avec lui et vous transmet la question à trancher. Vous gardez la main sur les dates et les tarifs.</p></aside></section>
 <section class="two" id="contact" style="border-top:1px solid #ccd5ca"><div><small>Premier échange</small><h2>Parlons de votre activité.</h2><ol><li>Vous nous expliquez ce qui vous prend du temps.</li><li>Nous définissons ensemble la mission et son tarif.</li><li>Après votre accord, nous intervenons et faisons le point avec vous.</li></ol></div>
-<form class="box" action="https://formsubmit.co/first.line.ste22@gmail.com" method="POST"><input type="hidden" name="_subject" value="Firstline Digital – Demande de rappel"><small>Demande de rappel</small><p>Indiquez votre numéro et le sujet de votre demande.</p><label>Entreprise<input name="entreprise" autocomplete="organization" required maxlength="100"></label><label>Téléphone<input name="telephone" autocomplete="tel" maxlength="24" required type="tel"></label><label>E-mail (facultatif)<input name="email" autocomplete="email" type="email"></label><label>Votre besoin<select name="besoin" id="besoin"><option>Relance de devis</option><option>Analyse gratuite de 5 devis maximum</option><option>Google Business</option><option>WordPress</option></select></label><label>Message<textarea name="message" maxlength="500" rows="2"></textarea></label><p>FormSubmit nous transmet votre demande par e-mail. Nous utilisons vos coordonnées pour répondre à votre demande. Merci de ne transmettre aucune donnée personnelle de vos clients.</p><button>Envoyer ma demande ↗</button><div role="status"></div><p>Vous pouvez aussi écrire à <a href="mailto:first.line.ste22@gmail.com">first.line.ste22@gmail.com</a>.</p></form></section></main>
+<form class="box" action="https://formsubmit.co/first.line.ste22@gmail.com" method="POST"><input type="hidden" name="_subject" value="Firstline Digital – Demande de rappel"><small>Demande de rappel</small><p>Indiquez votre numéro et le sujet de votre demande.</p><label>Entreprise<input name="entreprise" autocomplete="organization" required maxlength="100"></label><label>Téléphone<input name="telephone" autocomplete="tel" maxlength="24" required type="tel"></label><label>E-mail (facultatif)<input name="email" autocomplete="email" type="email"></label><label>Votre besoin<select name="besoin" id="besoin"><option>Relance de devis</option><option>Analyse gratuite de 5 devis maximum</option><option>Google Business</option><option>WordPress</option></select></label><label>Message<textarea name="message" maxlength="500" rows="2"></textarea></label><p>FormSubmit nous transmet votre demande par e-mail. Nous utilisons vos coordonnées pour répondre à votre demande. Merci de ne transmettre aucune donnée personnelle de vos clients.</p><button>Envoyer ma demande ↗</button><div role="status" tabindex="-1" style="margin-top:14px"></div><div id="secours" hidden><p>Vos informations restent dans le formulaire. Pour reprendre votre message, choisissez une option puis confirmez l’envoi dans l’application.</p><a id="courriel" style="text-decoration:underline">Par e-mail ↗</a> · <a id="wapp" style="text-decoration:underline" target="_blank" rel="noopener">Par WhatsApp ↗</a></div><p>Vous pouvez aussi écrire à <a href="mailto:first.line.ste22@gmail.com">first.line.ste22@gmail.com</a>.</p></form></section></main>
 <a href="https://wa.me/33764289244?text=Bonjour%20Firstline%2C%20je%20souhaite%20discuter%20de%20mes%20besoins." class="wa" target="_blank" rel="noopener noreferrer" aria-label="Contacter Firstline sur WhatsApp au 07 64 28 92 44"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21l1.5-5a9.5 9.5 0 1 1 3.5 3.5Z"/><path fill="currentColor" stroke="none" d="M8 6.7q-2.7 2 .3 6t7 4q2-.4 2-2.6l-3-1.5-1.4 1.4q-2.4-1.2-3.1-3.3l1-1.4L9.5 6.7Z"/></svg> WhatsApp</a><footer>Firstline Service Digital · Orléans, Loiret</footer>
 <script>
 const el=id=>document.getElementById(id),n=el('n'),m=el('m'),eur=x=>(+x).toLocaleString('fr-FR')+' €';
 el('analyse').onclick=()=>{el('besoin').selectedIndex=1};
 function calc(){el('num').textContent=n.value;el('avg').textContent=eur(m.value);el('total').textContent=eur(n.value*m.value)}
 n.oninput=m.oninput=calc;el('reset').onclick=()=>{n.value=8;m.value=1500;calc()};
+const form=document.querySelector('form'), statusBox=form.querySelector('[role=status]'), submit=form.querySelector('button');
+function backup(){
+const body=encodeURIComponent(Array.from(new FormData(form)).filter(([k,v])=>!k.startsWith('_')&&v).map(([k,v])=>k+' : '+v).join('\n'));
+el('courriel').href='mailto:first.line.ste22@gmail.com?subject=Demande%20de%20rappel&body='+body;
+el('wapp').href='https://wa.me/33764289244?text='+body
+}
+form.oninput=()=>{if(!el('secours').hidden)backup()};
+form.onsubmit=async e=>{
+e.preventDefault();if(submit.disabled)return;
+submit.disabled=true;el('secours').hidden=true;statusBox.textContent='Envoi en cours…';
+const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
+try{
+const res=await fetch('https://formsubmit.co/ajax/first.line.ste22@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:new FormData(form),signal:ctrl.signal});
+if(!res.ok)throw Error();
+const data=await res.json();
+if(String(data.success)!=='true')throw Error();
+form.reset();statusBox.textContent='Merci, votre demande de rappel a été transmise à Firstline.';submit.hidden=true;submit.style.display='none'
+}catch{
+statusBox.textContent='Envoi non confirmé. Votre demande a peut-être déjà été transmise. Aucun nouvel envoi automatique ne sera effectué.';
+backup();el('secours').hidden=false;submit.disabled=false;submit.textContent='Réessayer'
+}finally{clearTimeout(timer);statusBox.focus()}
+};
 </script></html>
 
