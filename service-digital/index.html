@@ -13,12 +13,18 @@
 <div class="dark" id="calcul"><section class="two"><div><small>Simulateur de devis</small><h2>Combien représentent vos devis sans réponse ?</h2><output class="live" id="total">12 000 €</output><p>Valeur estimée des devis en attente. Rien ne garantit que ces projets seront signés.</p></div>
 <div class="box"><div class="fallback"><small>Exemples de devis en attente</small><details open><summary>3 devis à 800 €</summary><b>2 400 €</b></details><details open><summary>8 devis à 1 500 €</summary><b>12 000 €</b></details><details open><summary>12 devis à 2 500 €</summary><b>30 000 €</b></details><p>Pour choisir vos propres montants, ouvrez cette page dans un navigateur avec JavaScript.</p></div><div class="live"><label for="n" class="row">Devis à relancer <b id="num">8</b></label><input id="n" type="range" min="0" max="60" value="8"><label for="m" class="row">Montant moyen <b id="avg">1 500 €</b></label><input id="m" type="range" min="0" max="30000" step="100" value="1500"><button id="reset">Réinitialiser</button></div></div></section></div>
 <section class="two" id="contact"><div><small>Premier échange</small><h2>Parlons de votre activité.</h2><ol><li>Vous nous expliquez ce qui vous prend du temps.</li><li>Nous définissons ensemble la mission et son tarif.</li><li>Après votre accord, nous intervenons et faisons le point avec vous.</li></ol></div>
-<noscript>Le formulaire de démonstration nécessite JavaScript. Aucune demande ne sera envoyée.</noscript><form class="box" onsubmit="return false"><small>Mode démo · Aucun envoi</small><p>Utilisez des coordonnées fictives pour tester le formulaire.</p><label>Entreprise<input required></label><label>Téléphone<input required type="tel"></label><label>E-mail (facultatif)<input type="email"></label><label>Votre besoin<select><option>Relance de devis</option><option>Google Business</option><option>WordPress</option></select></label><label>Message<textarea rows="2"></textarea></label><button>Je souhaite être rappelé ↗</button><div role="status"></div></form></section></main>
+<noscript>Écrivez à first.line.ste22@gmail.com</noscript><form class="box" onsubmit="return false"><small>Demande de rappel</small><p>Le formulaire prépare un e-mail. Pour nous le transmettre, appuyez sur « Envoyer » dans votre messagerie.</p><label>Entreprise<input required></label><label>Téléphone<input required type="tel"></label><label>E-mail (facultatif)<input type="email"></label><label>Votre besoin<select><option>Relance de devis</option><option>Google Business</option><option>WordPress</option></select></label><label>Message<textarea maxlength="500" rows="2"></textarea></label><button>Préparer mon e-mail ↗</button><div role="status"></div><p>Vous pouvez aussi écrire à <a href="mailto:first.line.ste22@gmail.com">first.line.ste22@gmail.com</a>.</p></form></section></main>
 <footer>Firstline Service Digital · Orléans, Loiret</footer>
 <script>
 const el=id=>document.getElementById(id),n=el('n'),m=el('m'),eur=x=>(+x).toLocaleString('fr-FR')+' €';
 function calc(){el('num').textContent=n.value;el('avg').textContent=eur(m.value);el('total').textContent=eur(n.value*m.value)}
 n.oninput=m.oninput=calc;el('reset').onclick=()=>{n.value=8;m.value=1500;calc()};
-document.querySelector('form').onsubmit=e=>{e.preventDefault();document.querySelector('[role=status]').textContent='Test terminé. Aucune demande transmise.'}
+document.querySelector('form').onsubmit=e=>{
+e.preventDefault();
+const [soc,tel,email,service,msg]=Array.from(e.target.elements,x=>x.value.trim());
+const body=['Bonjour,','Je souhaite être rappelé pour la prestation suivante : '+service,'Entreprise : '+soc,'Téléphone : '+tel,email&&'E-mail : '+email,msg].filter(Boolean).join('\r\n');
+document.querySelector('[role=status]').textContent='Confirmez l’envoi dans votre messagerie. Si elle ne s’ouvre pas, utilisez l’adresse ci-dessous.';
+location.href='mailto:first.line.ste22@gmail.com?subject='+encodeURIComponent('Demande de rappel – '+service)+'&body='+encodeURIComponent(body)
+}
 </script></html>
 
